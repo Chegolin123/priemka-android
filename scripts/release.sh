@@ -59,10 +59,14 @@ echo "==> Сборка APK..."
 ./gradlew.bat :app:assembleDebug --no-daemon -q
 APK="$ROOT/app/build/outputs/apk/debug/app-debug.apk"
 [[ -f "$APK" ]] || { echo "❌ APK не собрался"; exit 1; }
+
+# GitHub берёт имя ассета из имени файла, а приложение ждёт priemka.apk.
+UPLOAD="$ROOT/build/priemka.apk"
+cp "$APK" "$UPLOAD"
 echo "✓ APK готов: $(du -h "$APK" | cut -f1)"
 
 echo "==> Публикация GitHub Release..."
-gh release create "v$VERSION" "$APK#priemka.apk" \
+gh release create "v$VERSION" "$UPLOAD" \
     --title "Приёмка v$VERSION" \
     --notes "Релиз v$VERSION. Обновление доступно из приложения."
 
