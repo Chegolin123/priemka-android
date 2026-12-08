@@ -27,7 +27,7 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`.
 Адрес сервера по умолчанию задаётся в `local.properties`:
 
 ```properties
-PRIEMKA_BASE_URL=http://100.95.240.30:8095
+PRIEMKA_BASE_URL=https://nexgate.ru/priemka
 ```
 
 На телефоне его всегда можно сменить в меню приложения.

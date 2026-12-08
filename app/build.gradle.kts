@@ -10,7 +10,7 @@ val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-val baseUrl: String = localProps.getProperty("PRIEMKA_BASE_URL", "http://100.95.240.30:8095")
+val baseUrl: String = localProps.getProperty("PRIEMKA_BASE_URL", "https://nexgate.ru/priemka")
 
 android {
     namespace = "com.priemka.app"
@@ -20,8 +20,8 @@ android {
         applicationId = "com.priemka.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
 
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
     }
